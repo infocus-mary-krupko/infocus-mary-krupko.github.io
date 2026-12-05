@@ -847,17 +847,20 @@ function initializeTariffs() {
     vip.classList.remove("tariff-price-note");
   }
 
+  const messages = {
+    tariffs: "Маш, привет! Расскажи, пожалуйста, подробнее про тарифы InFocus.",
+    vip_conditions: "Маш, привет! Расскажи, пожалуйста, что входит в тариф mentor в InFocus.",
+    consultation: "Маш, привет! Хочу записаться на бесплатную консультацию по обучению в InFocus. Когда тебе удобно созвониться?",
+  };
+
   document.querySelectorAll("[data-telegram]").forEach((link) => {
     const url = new URL(`https://t.me/${content.telegram}`);
     const plan = link.dataset.telegram;
     const topic = link.dataset.telegramTopic || "signup";
-    const messages = {
-      tariffs: "привет, Маша! расскажи, пожалуйста, про тарифы IN FOCUS.",
-      vip_conditions: "привет, Маша! хочу узнать условия тарифа mentor в IN FOCUS.",
-      consultation: "привет, Маша! хочу записаться на бесплатную консультацию по IN FOCUS.",
-    };
-    const message = messages[topic] || (plan && `привет, Маша! хочу записаться на IN FOCUS, интересует ${plan}.`);
-    if (message) url.searchParams.set("text", message);
+    const message = messages[topic] || (plan
+      ? `Маш, привет! Хочу купить обучение по фотографии в InFocus. Мне подходит ${plan}.`
+      : "Маш, привет! Хочу подробнее узнать про обучение фотографии в InFocus.");
+    url.search = `text=${encodeURIComponent(message)}`;
     link.href = url.href;
     link.addEventListener("click", () => track("telegram_click", {
       topic, plan: plan || null, placement: link.dataset.telegramPlacement || "footer",
