@@ -520,7 +520,11 @@ h2 em { color: #854035; }
 .closing-actions { justify-content: center; }
 .footer { background: #300c09; }
 .footer .shell { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
-.footer .shell > a:last-child { font-size: .9rem; text-underline-offset: .28em; }
+.footer a:not(.wordmark) { font-size: .9rem; text-underline-offset: .28em; }
+.footer .shell { flex-wrap: wrap; }
+.footer-details { flex: 1 1 240px; color: var(--paper); font-size: .9rem; }
+.footer-details p { margin: 0; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 
 @media (max-width: 960px) {
   .hero-grid { gap: 35px; }
@@ -653,7 +657,11 @@ h2 em { color: #854035; }
 <div class="closing-actions"><a class="button button-light" href="https://t.me/prmarykrupko" data-telegram data-telegram-topic="tariffs" data-telegram-placement="closing">узнать тарифы</a><a class="text-link" href="https://t.me/prmarykrupko" data-telegram data-telegram-topic="consultation" data-telegram-placement="closing">записаться на бесплатную консультацию</a></div></div></section>
 </main>
   <footer class="footer dark">
-    <div class="shell"><a class="wordmark" href="#top" aria-label="IN FOCUS, наверх">In<span>Focus</span><i></i></a><a href="https://t.me/prmarykrupko" data-telegram>написать мне в тг</a></div>
+    <div class="shell">
+      <a class="wordmark" href="#top" aria-label="IN FOCUS, наверх">In<span>Focus</span><i></i></a>
+      <div class="footer-details"><p>Крупко Мария Александровна</p><p>ИНН 690129902760</p></div>
+      <div class="footer-links"><a href="https://t.me/prmarykrupko" data-telegram>написать мне в тг</a></div>
+    </div>
   </footer>
   <script>
 "use strict";
